@@ -1,0 +1,11 @@
+groups:
+- name: node-alerts
+  rules:
+  - alert: NodeMemoryHigh
+    expr: node_memory_Active_bytes / node_memory_MemTotal_bytes > 0.9
+    for: 2m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Node memory usage is high"
+      description: "Memory usage on node {{ $labels.instance }} is above 90%"
